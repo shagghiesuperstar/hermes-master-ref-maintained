@@ -14,11 +14,12 @@ This repository contains Markdown only. There is no runtime code to install or r
 
 | Item | Value |
 |---|---|
-| Last synced | 2026-11-08 |
+| Last synced | 2026-11-29 (changelog-only pass; the reference body itself was last rebuilt 2026-11-06 and delta-applied 2026-11-08) |
 | Upstream repository | NousResearch/hermes-agent, `main` |
-| Upstream commit | `acdc8f1ba65c0231ae8277e846a4d55928913991` ([tree at that commit](https://github.com/NousResearch/hermes-agent/tree/acdc8f1ba65c0231ae8277e846a4d55928913991)) |
-| Full-rebuild anchor | `9f23c4311a4c4837078081db4f3cd8deab23c0fe` (the main reference was rebuilt against this commit on 2026-11-06 and delta-applied to the commit above on 2026-11-08) |
-| Latest release at sync | [v0.23.0, "The Hearth Release"](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0), published 2026-11-05 |
+| Upstream commit | `acdc8f1ba65c0231ae8277e846a4d55928913991` ([tree at that commit](https://github.com/NousResearch/hermes-agent/tree/acdc8f1ba65c0231ae8277e846a4d55928913991)) — the anchor the reference body was verified against |
+| Upstream commit at the 2026-11-29 pass | `4b8866474cc77db7ae114af514ef0f7bf4fac236` (2026-11-29) — 14,076 commits past the anchor, recorded in [CHANGELOG-2026-11-29.md](./CHANGELOG-2026-11-29.md) without a rebuild |
+| Full-rebuild anchor | `9f23c4311a4c4837078081db4f3cd8deab23c0fe` (the main reference was rebuilt against this commit on 2026-11-06 and delta-applied to the anchor above on 2026-11-08) |
+| Latest release at sync | [v0.23.0, "The Hearth Release"](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0), published 2026-11-05 (v0.23.1, v0.23.2 and v0.23.3 landed by 2026-11-29 and are covered by the 2026-11-29 changelog) |
 
 The same anchor is recorded in the `repo_commit` and `last_drift_review` fields of [SKILL.md](./SKILL.md). Nothing in this repository was verified by running Hermes Agent; checks were made by reading the official docs and the upstream source at the commit above.
 
@@ -40,6 +41,7 @@ Suggested order: skim SKILL.md, look up the topic in Hermes_Architecture.md, the
 
 Changelogs are **historical snapshots**: each records what one review pass observed on its own date. They are an audit trail and a source of commit SHAs, not a description of current behavior. Numbers inside them (commit counts, schema versions, "behind upstream", staleness) are valid only for that date. Use Hermes_Architecture.md and the official sources for current facts.
 
+- [CHANGELOG-2026-11-29.md](./CHANGELOG-2026-11-29.md) (changelog-only pass at the 2026-11-29 upstream head)
 - [CHANGELOG-2026-11-08.md](./CHANGELOG-2026-11-08.md) (delta pass at the sync above)
 - [CHANGELOG-2026-11-06.md](./CHANGELOG-2026-11-06.md) (rebuild of the reference at the 2026-11-06 anchor)
 - [CHANGELOG-2026-11-01.md](./CHANGELOG-2026-11-01.md)

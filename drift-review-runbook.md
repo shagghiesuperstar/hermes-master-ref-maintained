@@ -17,8 +17,18 @@ git -C ~/.hermes/hermes-agent rev-parse HEAD
 git -C ~/.hermes/hermes-agent fetch origin main
 git -C ~/.hermes/hermes-agent rev-parse origin/main
 
+# 3b. ⚠️ USE A FULLY-QUALIFIED REF. A checkout may carry a stale TAG named
+# `origin/main` (verified 2026-11-29 on one host: refs/tags/origin/main shadowed
+# the remote-tracking branch). `git rev-parse origin/main` is then AMBIGUOUS and
+# silently resolves to the tag — which produces a ZERO commit delta and a false
+# "no drift" conclusion. Always use one of:
+git -C ~/.hermes/hermes-agent rev-parse refs/remotes/origin/main
+git -C ~/.hermes/hermes-agent rev-parse FETCH_HEAD     # valid right after fetch
+# To confirm which object you actually hold:
+git -C ~/.hermes/hermes-agent for-each-ref | grep 'origin/main'
+
 # 4. Local-behind-upstream count (not the same as drift count!)
-git -C ~/.hermes/hermes-agent rev-list --count HEAD..origin/main
+git -C ~/.hermes/hermes-agent rev-list --count HEAD..refs/remotes/origin/main
 ```
 
 Then compute the actual drift:
