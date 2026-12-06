@@ -286,6 +286,27 @@ The local skill uses `references/...` relative links (required by Hermes' `skill
 
 **Do not blanket-copy a file between the two layouts.** Either rewrite the links on copy, or keep each layout's own copy. A local file with flat `./File.md` links will not resolve inside the skill, and a mirror file with `references/...` links will 404 on GitHub.
 
+### 8c-bis. The mirror's SKILL.md is a DIFFERENT document — patch it, never copy it (added 2026-12-06)
+
+**Copying a skill's SKILL.md over this repository's SKILL.md is wrong**, even though the file names match. Verified 2026-12-06: the local skill's SKILL.md was 45,374 bytes and this repository's was 22,191 bytes — a wholesale copy replaced this repository's whole structure with the skill's.
+
+| | Local skill SKILL.md | This repository's SKILL.md |
+|---|---|---|
+| Version line | `1.x` (skill-internal) | `2.x` (mirror-internal) — **independently bumped** |
+| Changelog listing | `## Targeted quirks` — inline `references/CHANGELOG-*.md` prose bullets | `## Changelog index (historical snapshots)` — flat `./CHANGELOG-*.md` bullets, one per pass |
+| Companion files | listed inline | its own `## Companion files` section with flat links |
+| Author line | the skill's maintainer | `Hermes Architecture Reference maintainers` |
+
+**Correct procedure for this repository's SKILL.md:**
+1. `git show HEAD:SKILL.md` first and read its frontmatter + section list — do not assume the skill's layout.
+2. Bump this repository's **own** version line, and its own `last_drift_review` / `repo_commit`.
+3. Add the new changelog as a **new bullet at the top of the `## Changelog index`** section, in that file's existing one-bullet-per-pass style — do **not** paste the skill's `## Targeted quirks` prose bullet.
+4. Leave the `## Companion files` section and every other section alone.
+
+**The same applies to `drift-review-runbook.md`:** the skill's copy hardcodes machine paths (`~/.hermes/profiles/<profile>/skills/...`) that this repository has deliberately scrubbed to generic placeholders (`<skill-dir>`). A blanket copy reintroduces them. **Apply only the targeted edit** to this repository's own copy.
+
+**Sanitize the changelog for this repository.** The skill's changelog carries host-specific detail that must not be published: the absolute checkout path (keep `<hermes-agent-checkout>`), the profile name, that profile's provider/model/delegation/MoA config values, and the names of its configured `mcp_servers`. The §5 precedent here is the generic heading *"A local checkout versus upstream"* with a *"That checkout"* column — mirror that wording and drop the host-specific rows.
+
 ### 8d. Source-link SHA re-pinning must be SECTION-SCOPED (added 2026-11-08)
 
 A rebuilt reference pins every source link to the commit it was verified against (e.g. `blob/<sha>/file.py`). When a later pass re-verifies only *some* sections, **do not re-pin the whole document** — that would claim the new commit verified claims you never checked.
