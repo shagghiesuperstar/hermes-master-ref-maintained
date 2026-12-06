@@ -26,6 +26,12 @@ git -C ~/.hermes/hermes-agent rev-parse refs/remotes/origin/main
 git -C ~/.hermes/hermes-agent rev-parse FETCH_HEAD     # valid right after fetch
 # To confirm which object you actually hold:
 git -C ~/.hermes/hermes-agent for-each-ref | grep 'origin/main'
+#
+# RE-CONFIRMED 2026-12-06: the trap still bites. `git rev-parse origin/main` returned
+# the stale tag and the delta came back as 0, while the true upstream HEAD was
+# 7e39facb66f with a 5,099-commit window. Symptom to watch for: a delta of exactly 0
+# on a repo you know is behind upstream. Fix: use refs/remotes/origin/main everywhere,
+# including inside `git log <a>..<b>` ranges and `git show <ref>:<path>` reads.
 
 # 4. Local-behind-upstream count (not the same as drift count!)
 git -C ~/.hermes/hermes-agent rev-list --count HEAD..refs/remotes/origin/main
